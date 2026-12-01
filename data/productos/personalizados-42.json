@@ -1,0 +1,17 @@
+{
+    "id": "personalizados-42",
+    "category": "personalizados",
+    "subcategory_es": "Grabados",
+    "subcategory_en": "Engraved",
+    "name": "Llavero Motero con Versículo Grabado",
+    "name_en": "Biker Keychain with Engraved Verse",
+    "image": "images/personalizados/42.webp",
+    "material_es": "Acero quirúrgico",
+    "material_en": "Surgical steel",
+    "price": 8000,
+    "weeks": 2,
+    "dimensions_es": "Medida según diseño personalizado",
+    "dimensions_en": "Size depends on the custom design",
+    "isNew": false,
+    "isLimited": false
+}

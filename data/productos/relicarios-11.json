@@ -1,0 +1,17 @@
+{
+    "id": "relicarios-11",
+    "category": "relicarios",
+    "subcategory_es": "Para fotos",
+    "subcategory_en": "Photo",
+    "name": "Llavero Relicario Corazón con Ángeles y Piedras",
+    "name_en": "Heart Locket Keychain with Angels and Stones",
+    "image": "images/relicarios/11.webp",
+    "material_es": "Chapa de oro",
+    "material_en": "Gold plated",
+    "price": 18500,
+    "weeks": 3,
+    "dimensions_es": "Medida aproximada 1.5 a 2.5 cm de diámetro",
+    "dimensions_en": "Approximate size 1.5 to 2.5 cm in diameter",
+    "isNew": false,
+    "isLimited": false
+}

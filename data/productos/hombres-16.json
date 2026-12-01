@@ -1,0 +1,17 @@
+{
+    "id": "hombres-16",
+    "category": "hombres",
+    "subcategory_es": "Pulseras",
+    "subcategory_en": "Bracelets",
+    "name": "Pulsera Pura Vida Personalizada",
+    "name_en": "Custom Pura Vida Bracelet",
+    "image": "images/hombres/16.webp",
+    "material_es": "Oro 18k",
+    "material_en": "18k gold",
+    "price": 6000,
+    "weeks": 4,
+    "dimensions_es": "Medida según modelo",
+    "dimensions_en": "Size depends on model",
+    "isNew": false,
+    "isLimited": false
+}

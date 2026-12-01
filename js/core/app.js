@@ -1,5 +1,5 @@
 import { getCurrentRoute, onRouteChange } from './router.js';
-import { state, subscribe } from './state.js';
+import { state, subscribe, setCart } from './state.js';
 import { qs, qsa, escapeHtml, responsiveImageAttrs, showToast } from '../utils/dom.js';
 import { debounce } from '../utils/helpers.js';
 
@@ -7,7 +7,7 @@ import { initI18n, t } from '../features/i18n.js';
 import { initAccessibility } from '../features/accessibility.js';
 import { initRevealOnScroll } from '../features/scroll.js';
 import { initCartDrawer, cartPage } from '../pages/cart.js';
-import { addToCart, getCartCount } from '../features/cart.js';
+import { addToCart, getCartCount, normalizeCart } from '../features/cart.js';
 import { getProductById, getCategories } from '../features/catalog.js';
 import { searchProducts } from '../features/search.js';
 import { ROUTES } from '../config/routes.js';
@@ -50,7 +50,33 @@ function renderRoute(route) {
   document.body.classList.toggle('has-hero', route.page === 'home' || route.page === 'cart');
 
   window.scrollTo(0, 0);
+  updateFloatingButtons();
   initRevealOnScroll(app);
+}
+
+// Con hero, los botones flotantes aparecen cuando el hero deja de ocupar la pantalla
+// y empieza a verse el contenido de abajo. En las demás páginas se muestran siempre.
+function updateFloatingButtons() {
+  const hero = qs('.hero');
+  const show =
+    !document.body.classList.contains('has-hero') ||
+    !hero ||
+    hero.getBoundingClientRect().bottom < window.innerHeight * 0.85;
+  document.body.classList.toggle('fabs-visible', show);
+}
+
+function wireFloatingButtons() {
+  let ticking = false;
+  const onChange = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      updateFloatingButtons();
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onChange, { passive: true });
+  window.addEventListener('resize', onChange);
 }
 
 function wireAddToCartDelegation() {
@@ -208,7 +234,7 @@ function wireMobileNav() {
     }
   });
 
-  menu.querySelectorAll('a, .nav-right button').forEach((element) => {
+  menu.querySelectorAll('a, .nav-right button, #a11yMenuBtn').forEach((element) => {
     element.addEventListener('click', closeMenu);
   });
 
@@ -299,12 +325,16 @@ function updateCartBadges() {
 }
 
 export function initApp() {
+  // El carrito guardado en el navegador puede haber sido alterado: se reconstruye
+  // desde el catálogo oficial antes de mostrarlo.
+  setCart(normalizeCart(state.cart));
   initI18n();
   initAccessibility();
   initCartDrawer();
   wireAddToCartDelegation();
   wireNavDropdown();
   wireHeaderScrollBehavior();
+  wireFloatingButtons();
   wireBrandScrollTop();
   wireSocialFab();
   wireMobileNav();

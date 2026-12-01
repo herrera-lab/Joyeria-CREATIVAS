@@ -131,7 +131,7 @@ body.a11y-underline a {
 .back-btn,
 .wa-btn,
 .hero-cta,
-.a11y-fab,
+.a11y-btn,
 .a11y-panel button,
 .a11y-panel label,
 .nav-dropdown-btn {
@@ -140,7 +140,7 @@ body.a11y-underline a {
 
 .drawer-close,
 .cart-btn,
-.a11y-fab {
+.a11y-btn {
   min-width: 44px;
 }
 

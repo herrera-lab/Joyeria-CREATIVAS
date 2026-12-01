@@ -1,0 +1,17 @@
+{
+    "id": "cadenas-30",
+    "category": "cadenas",
+    "subcategory_es": "Finas",
+    "subcategory_en": "Fine",
+    "name": "Set Regalo Cadena Familia con Aretes de Cristal",
+    "name_en": "Family Chain Gift Set with Crystal Earrings",
+    "image": "images/cadenas/30.webp",
+    "material_es": "Acero quirúrgico",
+    "material_en": "Surgical steel",
+    "price": 10500,
+    "weeks": 2,
+    "dimensions_es": "Largo aproximado 40 a 55 cm",
+    "dimensions_en": "Approximate length 40 to 55 cm",
+    "isNew": false,
+    "isLimited": false
+}

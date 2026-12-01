@@ -1,0 +1,17 @@
+{
+    "id": "collares-42",
+    "category": "collares",
+    "subcategory_es": "Layering",
+    "subcategory_en": "Layering",
+    "name": "Collar Hoja Dorada con Cristales Esmeralda",
+    "name_en": "Golden Leaf Necklace with Emerald Crystals",
+    "image": "images/collares/42.webp",
+    "material_es": "Acero quirúrgico",
+    "material_en": "Surgical steel",
+    "price": 15000,
+    "weeks": 2,
+    "dimensions_es": "Largo aproximado 38 a 50 cm",
+    "dimensions_en": "Approximate length 38 to 50 cm",
+    "isNew": false,
+    "isLimited": false
+}

@@ -1,0 +1,17 @@
+{
+    "id": "cadenas-34",
+    "category": "cadenas",
+    "subcategory_es": "Gruesas",
+    "subcategory_en": "Chunky",
+    "name": "Cadena Trotamundos con Dijes de Viaje",
+    "name_en": "Globetrotter Chain with Travel Charms",
+    "image": "images/cadenas/34.webp",
+    "material_es": "Acero quirúrgico",
+    "material_en": "Surgical steel",
+    "price": 7500,
+    "weeks": 2,
+    "dimensions_es": "Largo aproximado 40 a 55 cm",
+    "dimensions_en": "Approximate length 40 to 55 cm",
+    "isNew": false,
+    "isLimited": false
+}

@@ -763,10 +763,23 @@ body.has-hero .hero {
   min-height: 100dvh;
 }
 
+/* Mientras el JS carga, #app está vacío: se reserva la pantalla para que el footer
+   no aparezca primero y, en el inicio, se pinta el mismo fondo que tiene el video del hero. */
+#app:empty {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body.has-hero #app:empty {
+  margin-top: -60px;
+  background: #2e2624;
+}
+
 body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .nav-links > li > a,
 body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .nav-dropdown-btn,
 body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .lang-btn,
 body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .cart-btn,
+body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .a11y-btn,
 body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .search-toggle,
 body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .nav-toggle {
   color: var(--ivory);
@@ -803,7 +816,8 @@ body.has-hero .nav:not(.is-scrolled):not(:hover):not(:focus-within) .nav-dropdow
     order: 2;
   }
 
-  body.has-hero .hero {
+  body.has-hero .hero,
+  body.has-hero #app:empty {
     margin-top: -104px;
     min-height: 100vh;
     min-height: 100dvh;

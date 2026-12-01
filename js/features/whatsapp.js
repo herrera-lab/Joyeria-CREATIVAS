@@ -1,9 +1,16 @@
 import { waLink, BRAND } from '../config/constants.js';
 import { formatPrice } from '../utils/format.js';
-import { getCartTotal } from './cart.js';
+import { normalizeCart } from './cart.js';
 import { state } from '../core/state.js';
 
-export function buildOrderMessage(cart, lang = 'es') {
+function totalOf(cart) {
+  if (cart.some((item) => typeof item.price !== 'number' || !Number.isFinite(item.price))) return null;
+  return cart.reduce((total, item) => total + item.price * item.qty, 0);
+}
+
+export function buildOrderMessage(rawCart, lang = 'es') {
+  // Precios y nombres se toman del catálogo oficial justo antes de armar el mensaje.
+  const cart = normalizeCart(rawCart);
   const lines =
     lang === 'en'
       ? [`Hi ${BRAND.name}! I'd like to order:`]
@@ -17,7 +24,7 @@ export function buildOrderMessage(cart, lang = 'es') {
   });
 
   lines.push('');
-  lines.push(`Subtotal: ${formatPrice(getCartTotal(), lang)}`);
+  lines.push(`Subtotal: ${formatPrice(totalOf(cart), lang)}`);
   lines.push(
     lang === 'en'
       ? 'Could you confirm availability, shipping cost and payment method?'

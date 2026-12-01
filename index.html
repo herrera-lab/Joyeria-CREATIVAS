@@ -16,6 +16,13 @@
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
+    <script>
+      // Se ejecuta antes de que cargue el JS principal para evitar el parpadeo inicial:
+      // el navegador no restaura el scroll al final de la página y, si se abre el
+      // inicio, el espacio del hero queda reservado desde el primer instante.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (/^#?\/?$/.test(window.location.hash)) document.body.classList.add('has-hero');
+    </script>
     <svg style="display: none" aria-hidden="true">
       <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 21L6 9L8 9C8 3 8 2 9.5 2C11 2 11 3 11 9L13 9C13 3 13 2 14.5 2C16 2 16 3 16 9L18 9L19 21Z" /></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><line x1="3" y1="12" x2="21" y2="12" /><path d="M12 3C8.5 3 7.5 7 7.5 12S8.5 21 12 21" /><path d="M12 3C15.5 3 16.5 7 16.5 12S15.5 21 12 21" /></symbol>
@@ -85,6 +92,19 @@
             <span class="cart-count">0</span>
           </button>
 
+          <button
+            class="a11y-btn"
+            id="a11yBtn"
+            type="button"
+            data-i18n-aria="a11y_fab_aria"
+            aria-label="Abrir opciones de accesibilidad"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="a11yPanel"
+          >
+            <svg aria-hidden="true"><use href="#i-a11y" /></svg>
+          </button>
+
           <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="nav_toggle_open_aria" aria-label="Abrir menú">
             <span></span>
             <span></span>
@@ -125,6 +145,19 @@
                   <span data-i18n="nav_politicas">Políticas</span>
                   <svg class="nav-chevron" aria-hidden="true"><use href="#i-chevron-right" /></svg>
                 </a>
+              </li>
+              <li class="nav-a11y">
+                <button
+                  type="button"
+                  id="a11yMenuBtn"
+                  class="nav-dropdown-btn"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="a11yPanel"
+                >
+                  <span data-i18n="a11y_title">Accesibilidad</span>
+                  <svg class="nav-chevron" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                </button>
               </li>
             </ul>
           </nav>
@@ -244,17 +277,6 @@
         </a>
       </div>
     </div>
-
-    <button
-      class="a11y-fab"
-      id="a11yFab"
-      data-i18n-aria="a11y_fab_aria"
-      aria-label="Abrir opciones de accesibilidad"
-      aria-haspopup="dialog"
-      aria-expanded="false"
-    >
-      <svg><use href="#i-a11y" /></svg>
-    </button>
 
     <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-labelledby="a11yTitle">
       <div class="a11y-panel-head">

@@ -1,0 +1,17 @@
+{
+    "id": "personalizados-36",
+    "category": "personalizados",
+    "subcategory_es": "Nombres",
+    "subcategory_en": "Names",
+    "name": "Pulsera Tejida Roja con Nombre",
+    "name_en": "Red Woven Name Bracelet",
+    "image": "images/personalizados/36.webp",
+    "material_es": "Oro 18k",
+    "material_en": "18k gold",
+    "price": 4000,
+    "weeks": 4,
+    "dimensions_es": "Medida según diseño personalizado",
+    "dimensions_en": "Size depends on the custom design",
+    "isNew": false,
+    "isLimited": false
+}

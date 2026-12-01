@@ -311,15 +311,16 @@
   line-height: 1.5;
 }
 
-/* ---------- Floating: accesibilidad, volver arriba, redes ---------- */
+/* ---------- Floating: redes ---------- */
 .social-fab-group {
   position: fixed;
   right: 20px;
-  bottom: 82px;
+  bottom: 20px;
   z-index: 70;
   display: flex;
   flex-direction: column-reverse;
   gap: 10px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .social-fab {
@@ -376,47 +377,46 @@
   transform: scale(1);
 }
 
-.a11y-fab {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 70;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--ivory);
-  border: 1px solid var(--gold-line);
+/* En el inicio, el botón flotante de redes se oculta mientras se ve el hero y aparece al
+   hacer scroll hacia el contenido. Sigue visible si recibe foco con el teclado. */
+body.has-hero:not(.fabs-visible) .social-fab-group:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+/* Botón de accesibilidad en el header (escritorio), junto al carrito */
+.a11y-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-sm);
-  opacity: 0.55;
-  transition: background 0.15s ease, opacity 0.2s ease;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  transition: color 0.2s ease;
 }
 
-.a11y-fab:hover,
-.a11y-fab:focus-visible,
-.a11y-fab[aria-expanded='true'] {
-  opacity: 1;
+.a11y-btn:hover,
+.a11y-btn[aria-expanded='true'] {
+  color: var(--rose-deep);
 }
 
-.a11y-fab:hover {
-  background: var(--rose-deep);
-}
-
-.a11y-fab svg {
-  width: 26px;
-  height: 26px;
+.a11y-btn svg {
+  width: 22px;
+  height: 22px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 1.4;
+  stroke-width: 1.3;
 }
 
 .a11y-panel {
   position: fixed;
   right: 20px;
-  bottom: 82px;
+  top: 96px;
   z-index: 71;
   width: min(320px, 86vw);
   max-height: 70vh;
@@ -431,6 +431,11 @@
 
 .a11y-panel.open {
   display: block;
+}
+
+/* Ítem "Accesibilidad" del menú hamburguesa: solo existe en móvil */
+.nav-a11y {
+  display: none;
 }
 
 .a11y-panel-head {
@@ -573,20 +578,29 @@
 }
 
 @media (max-width: 760px) {
-  .social-fab,
-  .a11y-fab {
+  .social-fab {
     width: 46px;
     height: 46px;
   }
 
   .social-fab-group {
     right: 16px;
-    bottom: 70px;
+    bottom: 16px;
     gap: 8px;
   }
 
-  .a11y-fab {
+  /* En móvil la accesibilidad vive en el menú hamburguesa, no en el header */
+  .a11y-btn {
+    display: none;
+  }
+
+  .nav-a11y {
+    display: block;
+  }
+
+  .a11y-panel {
     right: 16px;
+    top: auto;
     bottom: 16px;
   }
 }

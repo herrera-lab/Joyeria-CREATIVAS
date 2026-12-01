@@ -1,5 +1,5 @@
 import { state, subscribe } from '../core/state.js';
-import { removeFromCart, setQty, getCartCount, getCartTotal } from '../features/cart.js';
+import { removeFromCart, setQty, getCartCount, getCartTotal, MAX_QTY } from '../features/cart.js';
 import { openWhatsAppOrder } from '../features/whatsapp.js';
 import { t, translateDom } from '../features/i18n.js';
 import { formatPrice } from '../utils/format.js';
@@ -10,16 +10,17 @@ let releaseFocusTrap = () => {};
 function itemRowHtml(item) {
   const variant = item.variant ? ` — ${escapeHtml(item.variant)}` : '';
   const itemName = state.language === 'en' ? item.nameEn || item.name : item.name;
+  const lineKey = escapeHtml(`${item.id}|${item.variant || ''}`);
   return `
-    <div class="drawer-item" data-line="${item.id}|${item.variant || ''}">
+    <div class="drawer-item" data-line="${lineKey}">
       <div class="thumb"><img ${responsiveImageAttrs(item.image, '120px')} alt="${escapeHtml(itemName)}" loading="lazy" decoding="async" width="120" height="120" /></div>
       <div class="info">
         <p class="name">${escapeHtml(itemName)}${variant}</p>
         <p class="price">${formatPrice(item.price, state.language)}</p>
         <div class="qty-row">
           <label class="sr-only">${t('qty_label')}</label>
-          <input type="number" min="1" value="${item.qty}" class="qty-input" data-qty="${item.id}|${item.variant || ''}" />
-          <button class="remove" type="button" data-remove="${item.id}|${item.variant || ''}">${t('remove')}</button>
+          <input type="number" min="1" max="${MAX_QTY}" step="1" value="${item.qty}" class="qty-input" data-qty="${lineKey}" />
+          <button class="remove" type="button" data-remove="${lineKey}">${t('remove')}</button>
         </div>
       </div>
     </div>`;

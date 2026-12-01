@@ -7,26 +7,7 @@ import { formatPrice, formatWeeks } from '../utils/format.js';
 import { escapeHtml, qs, responsiveImageAttrs, showToast } from '../utils/dom.js';
 import { ROUTES } from '../config/routes.js';
 import { CARE_TIPS_ES, CARE_TIPS_EN, SHIPPING } from '../config/constants.js';
-
-const VARIANTS = {
-  anillos: {
-    label_es: 'Talla',
-    label_en: 'Size',
-    options: ['5', '6', '7', '8', '9']
-  },
-  collares: {
-    label_es: 'Largo',
-    label_en: 'Length',
-    options_es: ['Corto (38 cm)', 'Mediano (44 cm)', 'Largo (50 cm)'],
-    options_en: ['Short (38 cm)', 'Medium (44 cm)', 'Long (50 cm)']
-  },
-  cadenas: {
-    label_es: 'Largo',
-    label_en: 'Length',
-    options_es: ['Corto (40 cm)', 'Mediano (48 cm)', 'Largo (55 cm)'],
-    options_en: ['Short (40 cm)', 'Medium (48 cm)', 'Long (55 cm)']
-  }
-};
+import { VARIANTS } from '../config/variants.js';
 
 function variantSelectHtml(categorySlug) {
   const config = VARIANTS[categorySlug];

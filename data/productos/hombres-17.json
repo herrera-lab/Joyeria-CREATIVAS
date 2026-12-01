@@ -1,0 +1,17 @@
+{
+    "id": "hombres-17",
+    "category": "hombres",
+    "subcategory_es": "Pulseras",
+    "subcategory_en": "Bracelets",
+    "name": "Pulsera Barbada con Cruz e Inicial",
+    "name_en": "Curb Bracelet with Cross and Initial",
+    "image": "images/hombres/17.webp",
+    "material_es": "Plata 950",
+    "material_en": "Sterling silver 950",
+    "price": 6500,
+    "weeks": 1,
+    "dimensions_es": "Medida según modelo",
+    "dimensions_en": "Size depends on model",
+    "isNew": false,
+    "isLimited": false
+}

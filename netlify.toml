@@ -1,3 +1,16 @@
 [build]
   command = "node scripts/build-catalog.mjs"
   publish = "."
+
+# Encabezados de seguridad para todo el sitio
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Impide que otro sitio muestre esta página dentro de un iframe (clickjacking)
+    X-Frame-Options = "SAMEORIGIN"
+    # El navegador no adivina tipos de archivo: un .json o .webp nunca se ejecuta como script
+    X-Content-Type-Options = "nosniff"
+    # No envía la URL completa a sitios externos (WhatsApp, Instagram, Facebook)
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # El sitio no usa cámara, micrófono, ubicación ni pagos del navegador
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"

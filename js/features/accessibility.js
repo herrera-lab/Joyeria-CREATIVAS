@@ -28,47 +28,53 @@ export function applyAccessibility() {
 let releaseFocusTrap = () => {};
 let openerButton = null;
 
-function openPanel(panel, fab) {
+// El panel se abre desde el botón del header (escritorio) o desde el menú hamburguesa (móvil).
+function openPanel(panel, opener) {
   panel.classList.add('open');
-  fab.setAttribute('aria-expanded', 'true');
-  openerButton = fab;
+  opener.setAttribute('aria-expanded', 'true');
+  openerButton = opener;
   releaseFocusTrap = trapFocus(panel);
   const firstFocusable = panel.querySelector('button, input');
   firstFocusable?.focus();
   document.addEventListener('keydown', onKeydown);
 }
 
-function closePanel(panel, fab) {
+function closePanel(panel) {
   panel.classList.remove('open');
-  fab.setAttribute('aria-expanded', 'false');
+  openerButton?.setAttribute('aria-expanded', 'false');
   releaseFocusTrap();
   document.removeEventListener('keydown', onKeydown);
-  openerButton?.focus();
+  // Si se abrió desde el menú (ya cerrado), el foco vuelve al botón hamburguesa.
+  const returnTo = openerButton?.closest('#navMenu') ? qs('#navToggle') : openerButton;
+  returnTo?.focus();
 }
 
 function onKeydown(event) {
   if (event.key !== 'Escape') return;
   const panel = qs('#a11yPanel');
-  const fab = qs('#a11yFab');
-  if (panel && fab) closePanel(panel, fab);
+  if (panel) closePanel(panel);
 }
 
 export function initAccessibility() {
-  const fab = qs('#a11yFab');
+  const headerBtn = qs('#a11yBtn');
+  const menuBtn = qs('#a11yMenuBtn');
   const panel = qs('#a11yPanel');
   const closeBtn = qs('#a11yClose');
 
-  if (!fab || !panel) return;
+  if (!panel) return;
 
-  fab.addEventListener('click', () => {
+  const toggleFrom = (opener) => {
     if (panel.classList.contains('open')) {
-      closePanel(panel, fab);
+      closePanel(panel);
     } else {
-      openPanel(panel, fab);
+      openPanel(panel, opener);
     }
-  });
+  };
 
-  closeBtn?.addEventListener('click', () => closePanel(panel, fab));
+  headerBtn?.addEventListener('click', () => toggleFrom(headerBtn));
+  menuBtn?.addEventListener('click', () => toggleFrom(menuBtn));
+
+  closeBtn?.addEventListener('click', () => closePanel(panel));
 
   qsa('.a11y-fontsize button').forEach((btn) => {
     btn.addEventListener('click', () => setAccessibility({ fontSize: Number(btn.dataset.fs) }));
