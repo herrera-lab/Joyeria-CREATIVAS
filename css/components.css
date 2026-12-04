@@ -92,6 +92,17 @@
   font-size: 0.95rem;
 }
 
+/* En escritorio el nombre ocupa siempre una sola línea para que
+   precios y botones queden alineados entre tarjetas. */
+@media (min-width: 900px) {
+  .product-name {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .product-meta {
   font-size: 0.78rem;
   color: var(--ink-soft);

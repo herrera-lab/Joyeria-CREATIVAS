@@ -17,9 +17,6 @@
   </head>
   <body>
     <script>
-      // Se ejecuta antes de que cargue el JS principal para evitar el parpadeo inicial:
-      // el navegador no restaura el scroll al final de la página y, si se abre el
-      // inicio, el espacio del hero queda reservado desde el primer instante.
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (/^#?\/?$/.test(window.location.hash)) document.body.classList.add('has-hero');
     </script>
@@ -316,9 +313,7 @@
     <script type="module" src="./js/main.js"></script>
 
     <script>
-      // Los correos de Netlify Identity (invitación, confirmación, recuperación)
-      // devuelven al usuario a la raíz del sitio con el token en la URL. El panel
-      // vive en /admin/, así que lo reenviamos allí conservando el token intacto.
+
       (function () {
         var TOKENS = [
           'invite_token',
@@ -339,8 +334,6 @@
         var hash = window.location.hash.replace(/^#\/?/, '');
         var query = window.location.search.replace(/^\?/, '');
 
-        // Algunas plantillas de correo entregan el token como query string:
-        // en ese caso lo convertimos al formato de hash que espera el widget.
         var fragment = hasToken(hash) ? hash : hasToken(query) ? query : null;
         if (!fragment) return;
 
