@@ -1,6 +1,6 @@
 export const STRINGS = {
   es: {
-    page_title: 'Creativas — Tu esencia en un accesorio',
+    page_title: 'Creativas Joyería Artesanal | Joyería hecha a mano y personalizada en Costa Rica',
     page_description:
       'Creativas: joyería y bisutería hecha a mano y sobre pedido en Costa Rica. Anillos, aretes, cadenas, collares, pulseras, relicarios y piezas personalizadas.',
     skip: 'Saltar al contenido principal',
@@ -117,7 +117,7 @@ export const STRINGS = {
   },
 
   en: {
-    page_title: 'Creativas — Your Essence in an Accessory',
+    page_title: 'Creativas Handmade Jewelry | Handmade & Personalized Jewelry in Costa Rica',
     page_description:
       'Creativas: handmade, made-to-order jewelry and accessories in Costa Rica. Rings, earrings, chains, necklaces, bracelets, lockets and custom pieces.',
     skip: 'Skip to main content',
