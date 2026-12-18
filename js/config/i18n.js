@@ -98,6 +98,7 @@ export const STRINGS = {
     footer_copyright: '© 2026 Creativas Joyería Artesanal. Todos los derechos reservados.',
     footer_horario: 'Atención de lunes a sábado',
     footer_link_admin: 'Acceso administrador',
+    footer_credit: 'Sitio web creado por',
 
     a11y_fab_aria: 'Abrir opciones de accesibilidad',
     a11y_title: 'Accesibilidad',
@@ -215,6 +216,7 @@ export const STRINGS = {
     footer_copyright: '© 2026 Creativas Jewelry. All rights reserved.',
     footer_horario: 'Open Monday to Saturday',
     footer_link_admin: 'Admin access',
+    footer_credit: 'Website created by',
 
     a11y_fab_aria: 'Open accessibility options',
     a11y_title: 'Accessibility',

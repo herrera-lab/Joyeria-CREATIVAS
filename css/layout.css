@@ -756,6 +756,17 @@
   border-color: var(--footer-heading);
 }
 
+.footer-credit a {
+  color: var(--footer-heading);
+  border-bottom: 1px solid var(--footer-heading);
+  padding-bottom: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.footer-credit a:hover {
+  opacity: 0.8;
+}
+
 /* Nav floats transparently over the hero video until scrolled, hovered or focused */
 body.has-hero .hero {
   margin-top: -60px;
