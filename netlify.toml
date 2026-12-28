@@ -14,3 +14,10 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     # El sitio no usa cámara, micrófono, ubicación ni pagos del navegador
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Manda el dominio viejo de Netlify al dominio propio
+[[redirects]]
+  from = "https://joyeria-creativas-cr.netlify.app/*"
+  to = "https://joyeriacreativas.com/:splat"
+  status = 301
+  force = true
